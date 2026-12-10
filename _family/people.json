@@ -1,0 +1,68 @@
+{
+  "primary": "maria",
+  "reserved_colors": {
+    "azul intenso": "#2457C5",
+    "verde oliva": "#556B2F",
+    "amarillo mostaza": "#D4A428"
+  },
+  "people": {
+    "maria": {
+      "given_name": "María",
+      "family_name": "Belzunce Cajigas",
+      "title": "Estudiante de Derecho y ADE",
+      "organization": "ICADE",
+      "city": "Madrid",
+      "country": "España",
+      "color": "#722F37",
+      "phone": "+34 686924676",
+      "email": "belzuncemaria@gmail.com",
+      "linkedin": "https://www.linkedin.com/in/mar%C3%ADa-belzunce-cajigas"
+    },
+    "rodrigo": {
+      "given_name": "Rodrigo",
+      "family_name": "Belzunce Cajigas",
+      "title": "Investment Banking Analyst",
+      "title_language": "en",
+      "organization": "Barclays Investment Bank",
+      "color": "#192B40",
+      "phone": "+34 626169278",
+      "email": "Belzuncerodrigo@gmail.com",
+      "work": {
+        "phone": "+44 7353118743",
+        "email": "Rodrigo.belzunce@barclays.com"
+      },
+      "linkedin": "https://es.linkedin.com/in/rodrigo-belzunce"
+    },
+    "manuela": {
+      "given_name": "Manuela",
+      "family_name": "Albiñana Cajigas",
+      "title": "Estudiante",
+      "color": "#087F5B",
+      "phone": "+34 626216713",
+      "email": "manualbinana@gmail.com",
+      "linkedin": "https://www.linkedin.com/in/manuela-albiñana-cajigas"
+    },
+    "mariana": {
+      "given_name": "Mariana",
+      "family_name": "Carbó",
+      "title": "Enterprises Sales",
+      "title_language": "en",
+      "organization": "DEUNA",
+      "city": "Ciudad de México",
+      "color": "#D96328",
+      "phone": "+52 5524779692",
+      "email": "Marianacajigas18@gmail.com",
+      "linkedin": "https://www.linkedin.com/in/mariana-carb%C3%B3-cajigas-517097209"
+    },
+    "paula": {
+      "given_name": "Paula",
+      "family_name": "Albiñana Cajigas",
+      "title": "Asociada en el equipo de M&A Fiscal",
+      "organization": "PwC",
+      "color": "#C52D78",
+      "phone": "+34 620454737",
+      "email": "p.albinana01@gmail.com",
+      "linkedin": "https://www.linkedin.com/in/paula-albiñana"
+    }
+  }
+}

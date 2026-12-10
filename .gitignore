@@ -1,3 +1,5 @@
 .postal-address
 .DS_Store
 .previous-portraits/
+.family-addresses.json
+__pycache__/

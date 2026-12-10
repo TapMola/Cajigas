@@ -1,44 +1,89 @@
 import argparse
 from functools import partial
+from html import escape
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
+from io import BytesIO
+from string import Template
 from urllib.parse import unquote, urlsplit
 
+from build import ROOT, SOURCE, full_name, generated_files, load_family
 
-ROOT = Path(__file__).resolve().parents[1]
-VCARD = "/maria-belzunce-cajigas.vcf"
-PUBLIC_FILES = {"/", "/index.html", "/styles.css", "/location.js", VCARD}
+
+VCARD_MIME = "text/vcard; charset=utf-8"
+
+
+def comparison_page(people):
+    cards = []
+    for slug, person in people.items():
+        name = escape(full_name(person))
+        cards.append(
+            f'      <article style="--preview-color: {person["color"]}">\n'
+            f'        <a href="../{slug}/" target="_blank" rel="noopener noreferrer">{name}</a>\n'
+            f'        <iframe src="../{slug}/" title="Tarjeta de {name}"></iframe>\n'
+            "      </article>"
+        )
+    template = Template((SOURCE / "compare.html").read_text(encoding="utf-8"))
+    return template.substitute(cards="\n".join(cards)).encode("utf-8")
 
 
 class CardHandler(SimpleHTTPRequestHandler):
-    extensions_map = {
-        **SimpleHTTPRequestHandler.extensions_map,
-        ".vcf": "text/vcard; charset=utf-8",
-    }
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".vcf": VCARD_MIME}
+
+    def __init__(self, *args, public_paths, comparison, **kwargs):
+        self.public_paths = public_paths
+        self.comparison = comparison
+        super().__init__(*args, **kwargs)
 
     def send_head(self):
         path = unquote(urlsplit(self.path).path)
-        parts = path.split("/")
-        public_asset = (
-            len(parts) == 3 and parts[1] == "assets"
-            and bool(parts[2]) and not parts[2].startswith(".")
-        )
-        if path not in PUBLIC_FILES and not public_asset:
+        if path == "/comparar":
+            self.send_response(301)
+            self.send_header("Location", "/comparar/")
+            self.end_headers()
+            return None
+        if path == "/comparar/":
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(self.comparison)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Robots-Tag", "noindex, nofollow")
+            self.end_headers()
+            return BytesIO(self.comparison)
+        if path not in self.public_paths:
             self.send_error(404)
             return None
         return super().send_head()
 
     def end_headers(self):
-        if urlsplit(self.path).path == VCARD:
-            self.send_header("Content-Disposition", 'attachment; filename="maria-belzunce-cajigas.vcf"')
+        path = unquote(urlsplit(self.path).path)
+        if path in self.public_paths and path.endswith(".vcf"):
+            filename = path.rsplit("/", 1)[-1]
+            self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
         super().end_headers()
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Vista previa local de la tarjeta TapMola")
-    parser.add_argument("--port", type=int, default=4175)
+def main():
+    parser = argparse.ArgumentParser(description="Vista previa privada de las tarjetas TapMola")
+    parser.add_argument("--port", type=int, default=4181)
     args = parser.parse_args()
-    handler = partial(CardHandler, directory=ROOT)
+    family = load_family()
+    generated = dict(generated_files(family))
+    if any(not path.is_file() or path.read_bytes() != content for path, content in generated.items()):
+        parser.exit(1, "Regenera los archivos con python3 scripts/build.py antes de abrir la vista previa.\n")
+    public_paths = {
+        "/", "/styles.css", "/assets/tapmola-icon.webp", "/assets/mulish-latin.woff2",
+        *("/" + path.relative_to(ROOT).as_posix() for path in generated),
+    }
+    for slug in family["people"]:
+        public_paths.update((f"/{slug}", f"/{slug}/"))
+    handler = partial(
+        CardHandler, directory=ROOT, public_paths=public_paths,
+        comparison=comparison_page(family["people"]),
+    )
     with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
-        print(f"Tarjeta disponible en http://127.0.0.1:{server.server_port}/", flush=True)
+        print(f"Comparativa privada: http://127.0.0.1:{server.server_port}/comparar/", flush=True)
         server.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

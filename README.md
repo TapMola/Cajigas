@@ -1,33 +1,32 @@
-# María Belzunce Cajigas · tarjeta NFC TapMola
+# Familia Cajigas · tarjetas NFC TapMola
 
-Tarjeta estática con rutas relativas, compatible con GitHub Pages sin proceso de compilación.
+Cinco tarjetas estáticas con una plantilla y una hoja de estilos compartidas. Las rutas relativas mantienen la compatibilidad con GitHub Pages en un subdirectorio del repositorio. Los archivos HTML y vCard generados se versionan para que GitHub Pages pueda servirlos sin backend ni un flujo de compilación adicional. La raíz sigue abriendo la tarjeta de María para conservar el acceso desde enlaces y tarjetas NFC anteriores.
 
-## Vista previa local
+## Vista previa privada
 
 ```sh
+python3 scripts/build.py
 python3 scripts/serve.py
 ```
 
-El servidor escucha en la interfaz local y entrega la vCard como archivo adjunto. Todas las vistas usan el mismo HTML y los mismos accesos.
+[Comparar las cinco tarjetas en local](http://127.0.0.1:4181/comparar/). La comparativa solo existe en el servidor local de Python, que escucha en `127.0.0.1`.
 
-- [Beige arena](http://127.0.0.1:4175/#arena)
-- [Azul claro](http://127.0.0.1:4175/#azul)
-- [Gris perla](http://127.0.0.1:4175/#perla)
-- [Prueba con cabecera azul marino](http://127.0.0.1:4175/#new)
-- [Modern Stationery](http://127.0.0.1:4175/#design)
-- [Beige arena con texto granate](http://127.0.0.1:4175/#arena-granate)
-- [Azul claro con texto granate](http://127.0.0.1:4175/#azul-granate)
-- [Diseño `#new` con texto granate](http://127.0.0.1:4175/#new-granate)
-- [Diseño `#new` bicolor beige y granate](http://127.0.0.1:4175/#new-beige-granate)
+- [María](http://127.0.0.1:4181/maria/)
+- [Rodrigo](http://127.0.0.1:4181/rodrigo/)
+- [Manuela](http://127.0.0.1:4181/manuela/)
+- [Mariana](http://127.0.0.1:4181/mariana/)
+- [Paula](http://127.0.0.1:4181/paula/)
 
-## Paleta
+## Añadir o editar una tarjeta
 
-Las variables `--sand`, `--blue` y `--pearl` de `styles.css` definen los tres fondos. Cambia `--card-color` en `:root` para elegir el color que se muestra al abrir la tarjeta sin fragmento. `--ink` define el texto y las variables `--rule`, `--hover` y `--pressed` definen las líneas y los estados de interacción.
+1. Edita `_family/people.json`. La clave de cada persona define su ruta. Añade el nombre, el cargo, el color inferior, el teléfono internacional, el correo y LinkedIn. La empresa, la ciudad y los datos de trabajo son opcionales.
+2. Ejecuta `python3 scripts/build.py` para regenerar el HTML y la vCard 3.0 UTF-8 de cada persona desde el mismo origen. Reinicia el servidor local si cambia la lista de personas.
+3. Ejecuta `python3 scripts/build.py --check` para comprobar que los archivos generados coinciden con la configuración.
 
-Para reutilizar Modern Stationery con otra combinación cromática, cambia `--stationery-top` y `--stationery-bottom` en el bloque de `#design` en `styles.css`. El color superior se repite en el botón de guardar contacto.
+`_family/card.html` define la estructura compartida. `styles.css` define la cabecera beige y granate, el marco y el botón. El color personal se aplica mediante `--panel-bg`, con contraste asignado al generar la tarjeta. Mulish se sirve desde `assets/`. Quedan reservados el azul intenso `#2457C5`, el verde oliva `#556B2F` y el amarillo mostaza `#D4A428`.
 
-Mulish se sirve desde `assets/` con su licencia incluida. [Licencia de Mulish en Google Fonts](https://raw.githubusercontent.com/google/fonts/main/ofl/mulish/OFL.txt).
+La referencia del diseño aprobado de María es `#new-beige-granate` en la revisión `8f81ad0`.
 
 ## Ubicación
 
-La vista inicial abre Madrid en Google Maps. La dirección facilitada se conserva localmente en `.postal-address`, excluido de Git y de la vista previa HTTP. Cuando se apruebe que sea pública, copia su valor en `publicPostalAddress` en `location.js`. No hace falta modificar el HTML ni la vCard para activar el enlace.
+La configuración pública admite ciudad y país. El enlace de Maps muestra únicamente esa ubicación general cuando se ha especificado. Las direcciones completas facilitadas se guardan en archivos privados excluidos de Git y del servidor local. El generador no las lee y las vCards no contienen campos de dirección.
