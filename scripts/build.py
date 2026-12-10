@@ -212,7 +212,7 @@ def generated_files(family):
         yield ROOT / slug / "manifest.webmanifest", render_manifest(person, canonical)
     primary_slug = family["primary"]
     primary = people[primary_slug]
-    legacy_vcard = "maria-belzunce-cajigas.vcf"
+    legacy_vcard = "Cajigas.vcf"
     entry = Template((SOURCE / "entry.html").read_text(encoding="utf-8"))
     yield ROOT / "index.html", entry.substitute(
         name=escape(full_name(primary)), destination=f"./{primary_slug}/",
