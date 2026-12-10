@@ -11,6 +11,7 @@
   --sand: #d8c6a8;
   --blue: #c5dce8;
   --pearl: #e5e5e3;
+  --burgundy: #722f37;
   --card-color: var(--sand);
   --ink: #192b40;
   --rule: #192b404d;
@@ -21,9 +22,17 @@
   background: var(--canvas);
 }
 
-#arena:target ~ .card { --card-color: var(--sand); }
-#azul:target ~ .card { --card-color: var(--blue); }
+:is(#arena, #arena-granate):target ~ .card { --card-color: var(--sand); }
+:is(#azul, #azul-granate):target ~ .card { --card-color: var(--blue); }
 #perla:target ~ .card { --card-color: var(--pearl); }
+
+:is(#arena-granate, #azul-granate, #new-granate):target ~ .card {
+  --ink: var(--burgundy);
+  --rule: #722f374d;
+  --hover: #722f370a;
+  --pressed: #722f371a;
+  --signature-opacity: .92;
+}
 
 * { box-sizing: border-box; }
 
@@ -40,6 +49,7 @@ body {
   width: min(100%, 520px);
   padding: clamp(32px, 8vw, 54px) clamp(20px, 6vw, 48px) 18px;
   background: var(--card-color);
+  color: var(--ink);
   text-align: center;
 }
 
@@ -140,7 +150,7 @@ a:focus-visible {
   gap: .35em;
   min-height: 44px;
   padding: 0 9px;
-  opacity: .8;
+  opacity: var(--signature-opacity, .8);
 }
 
 .signature strong { font-weight: 700; }
@@ -163,11 +173,15 @@ a:focus-visible {
   a { transition: background-color 150ms ease, opacity 150ms ease; }
 }
 
-#new:target ~ .card {
+:is(#new, #new-granate, #new-beige-granate):target ~ .card {
   --card-color: #fdfbf5;
+  --profile-background: var(--ink);
   --profile-ink: #fdfbf5;
   --profile-rule: #d8c6a88c;
+  --profile-hover: #fdfbf51a;
+  --profile-pressed: #fdfbf526;
   --save-color: #e7d8bd;
+  --save-ink: var(--ink);
   --save-hover: #dec8a5;
   --save-pressed: #d8bd98;
   --card-gutter: clamp(20px, 6vw, 42px);
@@ -176,14 +190,36 @@ a:focus-visible {
   outline-offset: -1px;
 }
 
-#new:target ~ .card .profile {
+#new-granate:target ~ .card {
+  --profile-background: var(--blue);
+  --profile-ink: var(--burgundy);
+  --profile-rule: var(--rule);
+  --profile-hover: var(--hover);
+  --profile-pressed: var(--pressed);
+}
+
+#new-beige-granate:target ~ .card {
+  --card-color: var(--burgundy);
+  --ink: #fdfbf5;
+  --rule: #fdfbf580;
+  --hover: #fdfbf514;
+  --pressed: #fdfbf526;
+  --profile-background: var(--sand);
+  --profile-ink: var(--burgundy);
+  --profile-rule: #722f3759;
+  --profile-hover: #722f370a;
+  --profile-pressed: #722f371a;
+  --save-ink: var(--burgundy);
+}
+
+:is(#new, #new-granate, #new-beige-granate):target ~ .card .profile {
   position: relative;
   padding: clamp(31px, 7vw, 49px) var(--card-gutter) 19px;
-  background-color: var(--ink);
+  background-color: var(--profile-background);
   color: var(--profile-ink);
 }
 
-#new:target ~ .card .profile::before {
+:is(#new, #new-granate, #new-beige-granate):target ~ .card .profile::before {
   position: absolute;
   inset: 9px;
   border: 1px solid var(--profile-rule);
@@ -191,41 +227,60 @@ a:focus-visible {
   content: "";
 }
 
-#new:target ~ .card h1 {
+:is(#new, #new-granate, #new-beige-granate):target ~ .card h1 {
   max-width: 22ch;
   margin-inline: auto;
   letter-spacing: .065em;
 }
 
-#new:target ~ .card .occupation { margin-top: 15px; }
+:is(#new, #new-granate, #new-beige-granate):target ~ .card .occupation { margin-top: 15px; }
 
-#new:target ~ .card .location:focus-visible { outline-color: var(--profile-ink); }
-
-#new:target ~ .card .actions { margin: 22px var(--card-gutter) 0; }
-
-#new:target ~ .card .save-contact {
-  border-color: transparent;
-  background-color: var(--save-color);
+:is(#new, #new-granate, #new-beige-granate):target ~ .card .location:focus-visible {
+  outline-color: var(--profile-ink);
 }
 
-#new:target ~ .card .contact-list {
+:is(#new, #new-granate, #new-beige-granate):target ~ .card .actions {
+  margin: 22px var(--card-gutter) 0;
+}
+
+:is(#new, #new-granate, #new-beige-granate):target ~ .card .save-contact {
+  border-color: transparent;
+  background-color: var(--save-color);
+  color: var(--save-ink);
+}
+
+:is(#new, #new-granate, #new-beige-granate):target ~ .card .save-contact:focus-visible {
+  outline-color: var(--save-ink);
+}
+
+:is(#new, #new-granate, #new-beige-granate):target ~ .card .contact-list {
   column-gap: clamp(10px, 4vw, 24px);
   margin-top: 10px;
   border: 0;
 }
 
-#new:target ~ .card .contact-list li {
+:is(#new, #new-granate, #new-beige-granate):target ~ .card .contact-list li {
   border: 0;
   border-bottom: 1px solid var(--rule);
 }
 
 @media (hover: hover) {
-  #new:target ~ .card .location:hover { background-color: #fdfbf51a; }
-  #new:target ~ .card .save-contact:hover { background-color: var(--save-hover); }
+  :is(#new, #new-granate, #new-beige-granate):target ~ .card .location:hover {
+    background-color: var(--profile-hover);
+  }
+
+  :is(#new, #new-granate, #new-beige-granate):target ~ .card .save-contact:hover {
+    background-color: var(--save-hover);
+  }
 }
 
-#new:target ~ .card .location:active { background-color: #fdfbf526; }
-#new:target ~ .card .save-contact:active { background-color: var(--save-pressed); }
+:is(#new, #new-granate, #new-beige-granate):target ~ .card .location:active {
+  background-color: var(--profile-pressed);
+}
+
+:is(#new, #new-granate, #new-beige-granate):target ~ .card .save-contact:active {
+  background-color: var(--save-pressed);
+}
 
 .stationery-icon { display: none; }
 

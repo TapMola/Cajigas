@@ -15,6 +15,10 @@ El servidor escucha en la interfaz local y entrega la vCard como archivo adjunto
 - [Gris perla](http://127.0.0.1:4175/#perla)
 - [Prueba con cabecera azul marino](http://127.0.0.1:4175/#new)
 - [Modern Stationery](http://127.0.0.1:4175/#design)
+- [Beige arena con texto granate](http://127.0.0.1:4175/#arena-granate)
+- [Azul claro con texto granate](http://127.0.0.1:4175/#azul-granate)
+- [Diseño `#new` con texto granate](http://127.0.0.1:4175/#new-granate)
+- [Diseño `#new` bicolor beige y granate](http://127.0.0.1:4175/#new-beige-granate)
 
 ## Paleta
 
