@@ -32,13 +32,14 @@ body {
   padding: clamp(16px, 5vw, 40px);
 }
 
+.card-layout { width: min(100%, 520px); }
+
 .card {
   --panel-rule: #fdfbf580;
   --panel-hover: #fdfbf514;
   --panel-pressed: #fdfbf526;
   --signature-opacity: .8;
   --card-gutter: clamp(20px, 6vw, 42px);
-  width: min(100%, 520px);
   padding: 0 0 13px;
   outline: 1px solid var(--panel-rule);
   outline-offset: -1px;
@@ -197,3 +198,110 @@ a:focus-visible {
 @media (prefers-reduced-motion: no-preference) {
   a { transition: background-color 150ms ease, opacity 150ms ease; }
 }
+
+.card-tools {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-top: 6px;
+}
+
+.card-tools button,
+.card-dialog button {
+  min-width: 44px;
+  min-height: 44px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.card-tools button {
+  display: inline-grid;
+  place-items: center;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  font-size: .75rem;
+  font-weight: 650;
+}
+
+.card-tools[hidden],
+.card-tools button[hidden] { display: none; }
+
+.card-tools svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card-dialog {
+  width: min(calc(100% - 32px), 380px);
+  max-height: calc(100% - 32px);
+  padding: 20px;
+  border: 1px solid var(--profile-rule);
+  background: var(--canvas);
+  color: var(--profile-ink);
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+
+.card-dialog::backdrop { background: #192b4066; }
+.card-dialog h2 { margin: 0 0 12px; font-size: 1.15rem; }
+.card-dialog ol { margin: 0 0 12px; padding-left: 1.25em; }
+.card-dialog li + li { margin-top: 7px; }
+.card-dialog label { display: block; font-size: .8125rem; }
+
+.card-dialog input {
+  width: 100%;
+  margin: 4px 0 10px;
+  padding: 8px;
+  border: 1px solid var(--profile-rule);
+  border-radius: 0;
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.card-dialog button {
+  padding: 0 10px;
+  border: 1px solid var(--profile-rule);
+  border-radius: 0;
+  background: var(--save-bg);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.card-dialog form { display: flex; justify-content: flex-end; }
+.card-dialog .dialog-close { border-color: transparent; background: transparent; }
+.dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#share-status { margin: 8px 0 0; font-size: .8125rem; }
+#share-status:empty { margin: 0; }
+
+.card-qr {
+  display: block;
+  width: min(100%, 240px);
+  height: auto;
+  margin: 8px auto;
+}
+
+.qr-destination {
+  display: block;
+  padding: 6px;
+  text-align: center;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+  font-size: .75rem;
+}
+
+@media (hover: hover) {
+  .card-tools button:hover,
+  .card-dialog button:hover { background-color: var(--profile-hover); }
+}
+
+.card-tools button:active,
+.card-dialog button:active { background-color: var(--profile-pressed); }

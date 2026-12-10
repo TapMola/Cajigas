@@ -6,7 +6,7 @@ from io import BytesIO
 from string import Template
 from urllib.parse import unquote, urlsplit
 
-from build import ROOT, SOURCE, full_name, generated_files, load_family
+from build import ROOT, SOURCE, full_name, generated_files, image_paths, load_family
 
 
 VCARD_MIME = "text/vcard; charset=utf-8"
@@ -19,7 +19,7 @@ def comparison_page(people):
         cards.append(
             f'      <article style="--preview-color: {person["color"]}">\n'
             f'        <a href="../{slug}/" target="_blank" rel="noopener noreferrer">{name}</a>\n'
-            f'        <iframe src="../{slug}/" title="Tarjeta de {name}"></iframe>\n'
+            f'        <iframe src="../{slug}/" title="Tarjeta de {name}" allow="web-share; clipboard-write"></iframe>\n'
             "      </article>"
         )
     template = Template((SOURCE / "compare.html").read_text(encoding="utf-8"))
@@ -27,7 +27,10 @@ def comparison_page(people):
 
 
 class CardHandler(SimpleHTTPRequestHandler):
-    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".vcf": VCARD_MIME}
+    extensions_map = {
+        **SimpleHTTPRequestHandler.extensions_map, ".vcf": VCARD_MIME,
+        ".webmanifest": "application/manifest+json",
+    }
 
     def __init__(self, *args, public_paths, comparison, **kwargs):
         self.public_paths = public_paths
@@ -68,11 +71,13 @@ def main():
     args = parser.parse_args()
     family = load_family()
     generated = dict(generated_files(family))
-    if any(not path.is_file() or path.read_bytes() != content for path, content in generated.items()):
+    images = list(image_paths(family))
+    if (any(not path.is_file() or path.read_bytes() != content for path, content in generated.items())
+            or any(not path.is_file() for path in images)):
         parser.exit(1, "Regenera los archivos con python3 scripts/build.py antes de abrir la vista previa.\n")
     public_paths = {
-        "/", "/styles.css", "/assets/tapmola-icon.webp", "/assets/mulish-latin.woff2",
-        *("/" + path.relative_to(ROOT).as_posix() for path in generated),
+        "/", "/styles.css", "/card-tools.js", "/sw.js", "/assets/mulish-latin.woff2",
+        *("/" + path.relative_to(ROOT).as_posix() for path in (*generated, *images)),
     }
     for slug in family["people"]:
         public_paths.update((f"/{slug}", f"/{slug}/"))

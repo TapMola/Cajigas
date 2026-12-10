@@ -5,7 +5,6 @@ Cinco tarjetas estáticas con una plantilla y una hoja de estilos compartidas. L
 ## Vista previa privada
 
 ```sh
-python3 scripts/build.py
 python3 scripts/serve.py
 ```
 
@@ -19,13 +18,28 @@ python3 scripts/serve.py
 
 ## Añadir o editar una tarjeta
 
+Para regenerar los archivos, prepara una vez el entorno de compilación con Python 3.13.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r scripts/requirements-build.txt
+```
+
 1. Edita `_family/people.json`. La clave de cada persona define su ruta. Añade el nombre, el cargo, el color inferior, el teléfono internacional, el correo y LinkedIn. La empresa, la ciudad y los datos de trabajo son opcionales.
-2. Ejecuta `python3 scripts/build.py` para regenerar el HTML y la vCard 3.0 UTF-8 de cada persona desde el mismo origen. Reinicia el servidor local si cambia la lista de personas.
-3. Ejecuta `python3 scripts/build.py --check` para comprobar que los archivos generados coinciden con la configuración.
+2. Ejecuta `.venv/bin/python scripts/build.py` para regenerar el HTML, la vCard 3.0, el manifest y las imágenes de cada persona. Reinicia el servidor local cuando cambie la lista de archivos.
+3. Ejecuta `.venv/bin/python scripts/build.py --check` para comprobar que los archivos generados coinciden con la configuración.
 
 `_family/card.html` define la estructura compartida. `styles.css` define la cabecera beige y granate, el marco y el botón. El color personal se aplica mediante `--panel-bg`, con contraste asignado al generar la tarjeta. Mulish se sirve desde `assets/`. Quedan reservados el azul intenso `#2457C5`, el verde oliva `#556B2F` y el amarillo mostaza `#D4A428`.
 
 La referencia del diseño aprobado de María es `#new-beige-granate` en la revisión `8f81ad0`.
+
+## Pantalla de inicio, compartir y QR
+
+Cada ruta tiene un manifest independiente con visualización `standalone` y un icono de Mulish en el color de la tarjeta. La raíz abre la ruta individual de María para que ambas direcciones lleven a la misma tarjeta.
+
+En un iPhone, abre la tarjeta publicada en Safari y toca Compartir, Añadir a pantalla de inicio y Añadir. Activa «Abrir como app web» si Safari muestra la opción. [Instrucciones de Apple](https://support.apple.com/es-es/guide/iphone/iphea86e5236/ios).
+
+`public_base` en `_family/people.json` define la base HTTPS de los enlaces para compartir y los QR, incluso en la vista previa local. Si cambia la URL de publicación, actualiza ese valor y regenera las tarjetas. Los QR y los iconos se generan durante la compilación. El service worker compartido limita la caché a la ruta de cada persona y a los recursos que necesita.
 
 ## Ubicación
 

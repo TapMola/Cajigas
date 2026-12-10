@@ -3,3 +3,4 @@
 .previous-portraits/
 .family-addresses.json
 __pycache__/
+.venv/

@@ -2,15 +2,17 @@ import argparse
 import json
 import re
 from html import escape
+from itertools import chain
 from pathlib import Path
 from string import Template
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "_family"
 PALE_TEXT = "#fdfbf5"
 DARK_TEXT = "#120a08"
+ICON_SIZES = (180, 192, 512)
 
 
 def normalized_phone(value):
@@ -29,6 +31,10 @@ def linkedin_url(value):
 
 def load_family():
     family = json.loads((SOURCE / "people.json").read_text(encoding="utf-8"))
+    public_base = urlsplit(family["public_base"])
+    if (public_base.scheme != "https" or not public_base.hostname
+            or public_base.query or public_base.fragment or not public_base.path.endswith("/")):
+        raise ValueError("La base pública debe ser una URL HTTPS que termine en /")
     people = family["people"]
     if family["primary"] not in people:
         raise ValueError("La tarjeta principal debe corresponder a una persona registrada")
@@ -95,10 +101,33 @@ def affiliation(person):
             f'<a class="location" href="{maps}" target="_blank" rel="noopener noreferrer" '
             f'aria-label="Ubicación: {escape(city)} en Google Maps">{escape(city)}</a>'
         )
-    return f'      <p class="affiliation">{" ".join(items)}</p>' if items else ""
+    return f'        <p class="affiliation">{" ".join(items)}</p>' if items else ""
 
 
-def render_card(person, template, shared, vcard):
+def public_url(family, slug):
+    return urljoin(family["public_base"], f"{slug}/")
+
+
+def render_manifest(person, canonical):
+    manifest = {
+        "id": urlsplit(canonical).path,
+        "name": full_name(person),
+        "short_name": person["given_name"],
+        "lang": "es",
+        "start_url": "./",
+        "scope": "./",
+        "display": "standalone",
+        "background_color": "#f7f6f0",
+        "theme_color": "#f7f6f0",
+        "icons": [
+            {"src": f"icon-{size}.png", "sizes": f"{size}x{size}", "type": "image/png", "purpose": "any"}
+            for size in ICON_SIZES
+        ],
+    }
+    return (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+
+def render_card(person, template, canonical, vcard):
     name = full_name(person)
     phone = normalized_phone(person["phone"])
     work = person.get("work")
@@ -120,8 +149,9 @@ def render_card(person, template, shared, vcard):
     return template.substitute(
         name=escape(name), description=escape(f"Tarjeta de contacto de {name}. {details}."),
         title=escape(person["title"]), title_language=escape(person.get("title_language", "es")),
-        affiliation=affiliation(person), palette=palette, theme=theme, shared=shared, vcard=vcard,
-        actions="\n".join(f"        <li>{action}</li>" for action in actions),
+        affiliation=affiliation(person), palette=palette, theme=theme, vcard=vcard,
+        canonical=escape(canonical), app_name=escape(person["given_name"]),
+        actions="\n".join(f"          <li>{action}</li>" for action in actions),
     )
 
 
@@ -175,13 +205,41 @@ def generated_files(family):
     template = Template((SOURCE / "card.html").read_text(encoding="utf-8"))
     people = family["people"]
     for slug, person in people.items():
+        canonical = public_url(family, slug)
         vcard = f"{slug}.vcf"
-        yield ROOT / slug / "index.html", render_card(person, template, "../", vcard).encode("utf-8")
+        yield ROOT / slug / "index.html", render_card(person, template, canonical, vcard).encode("utf-8")
         yield ROOT / slug / vcard, render_vcard(person)
-    primary = people[family["primary"]]
+        yield ROOT / slug / "manifest.webmanifest", render_manifest(person, canonical)
+    primary_slug = family["primary"]
+    primary = people[primary_slug]
     legacy_vcard = "maria-belzunce-cajigas.vcf"
-    yield ROOT / "index.html", render_card(primary, template, "", legacy_vcard).encode("utf-8")
+    entry = Template((SOURCE / "entry.html").read_text(encoding="utf-8"))
+    yield ROOT / "index.html", entry.substitute(
+        name=escape(full_name(primary)), destination=f"./{primary_slug}/",
+        canonical=escape(public_url(family, primary_slug)),
+    ).encode("utf-8")
     yield ROOT / legacy_vcard, render_vcard(primary)
+
+
+def image_paths(family):
+    for slug in family["people"]:
+        for size in ICON_SIZES:
+            yield ROOT / slug / f"icon-{size}.png"
+        yield ROOT / slug / "qr.png"
+
+
+def generated_images(family):
+    from pwa_images import icon_png, load_mulish, main_icon, qr_png
+
+    font = load_mulish(ROOT / "assets" / "mulish-latin.woff2")
+    for slug, person in family["people"].items():
+        initials = "".join(word[0] for word in full_name(person).split()).upper()
+        color = person["color"]
+        foreground = PALE_TEXT if contrast(PALE_TEXT, color) >= 4.5 else DARK_TEXT
+        icon = main_icon(font, initials, color, foreground)
+        for size in ICON_SIZES:
+            yield ROOT / slug / f"icon-{size}.png", icon_png(icon, size)
+        yield ROOT / slug / "qr.png", qr_png(public_url(family, slug))
 
 
 def main():
@@ -189,7 +247,8 @@ def main():
     parser.add_argument("--check", action="store_true", help="Comprueba los archivos sin escribirlos")
     args = parser.parse_args()
     stale = []
-    for path, content in generated_files(load_family()):
+    family = load_family()
+    for path, content in chain(generated_files(family), generated_images(family)):
         if path.is_file() and path.read_bytes() == content:
             continue
         if args.check:
