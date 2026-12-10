@@ -8,11 +8,17 @@ Tarjeta estática con rutas relativas, compatible con GitHub Pages sin proceso d
 python3 scripts/serve.py
 ```
 
-Abre http://127.0.0.1:4175/. El servidor escucha en la interfaz local y entrega la vCard como archivo adjunto.
+El servidor escucha en la interfaz local y entrega la vCard como archivo adjunto. Las tres vistas usan el mismo HTML y los mismos accesos.
 
-## Retrato
+- [Beige arena](http://127.0.0.1:4175/#arena)
+- [Azul claro](http://127.0.0.1:4175/#azul)
+- [Gris perla](http://127.0.0.1:4175/#perla)
 
-Sustituye `assets/retrato.jpg` por la fotografía definitiva en JPEG. Utiliza una proporción de 5:6, con el sujeto centrado. La imagen actual mide 360 × 432 píxeles. La tarjeta conserva el encuadre si el nuevo archivo tiene otras proporciones.
+## Paleta
+
+Las variables `--sand`, `--blue` y `--pearl` de `styles.css` definen los tres fondos. Cambia `--card-color` en `:root` para elegir el color que se muestra al abrir la tarjeta sin fragmento. `--ink` define el texto y las variables `--rule`, `--hover` y `--pressed` definen las líneas y los estados de interacción.
+
+Mulish se sirve desde `assets/` con su licencia incluida. [Licencia de Mulish en Google Fonts](https://raw.githubusercontent.com/google/fonts/main/ofl/mulish/OFL.txt).
 
 ## Ubicación
 
