@@ -8,11 +8,12 @@ Tarjeta estática con rutas relativas, compatible con GitHub Pages sin proceso d
 python3 scripts/serve.py
 ```
 
-El servidor escucha en la interfaz local y entrega la vCard como archivo adjunto. Las tres vistas usan el mismo HTML y los mismos accesos.
+El servidor escucha en la interfaz local y entrega la vCard como archivo adjunto. Todas las vistas usan el mismo HTML y los mismos accesos.
 
 - [Beige arena](http://127.0.0.1:4175/#arena)
 - [Azul claro](http://127.0.0.1:4175/#azul)
 - [Gris perla](http://127.0.0.1:4175/#perla)
+- [Prueba con cabecera azul marino](http://127.0.0.1:4175/#new)
 
 ## Paleta
 
