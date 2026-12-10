@@ -226,3 +226,72 @@ a:focus-visible {
 
 #new:target ~ .card .location:active { background-color: #fdfbf526; }
 #new:target ~ .card .save-contact:active { background-color: var(--save-pressed); }
+
+.stationery-icon { display: none; }
+
+#design:target ~ .card {
+  --stationery-top: #d5bf9c;
+  --stationery-bottom: #f5f0e6;
+  --stationery-gutter: clamp(24px, 7vw, 45px);
+  position: relative;
+  padding: 0 0 17px;
+  background-color: var(--stationery-bottom);
+}
+
+#design:target ~ .card::after {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid var(--rule);
+  pointer-events: none;
+  content: "";
+}
+
+#design:target ~ .card .profile {
+  padding: clamp(32px, 8vw, 45px) var(--stationery-gutter) 8px;
+  background-color: var(--stationery-top);
+}
+
+#design:target ~ .card h1 {
+  font-weight: 400;
+  letter-spacing: .075em;
+}
+
+#design:target ~ .card .occupation { margin-top: 12px; }
+
+#design:target ~ .card .actions { margin: 22px var(--stationery-gutter) 0; }
+
+#design:target ~ .card .stationery-icon {
+  display: block;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#design:target ~ .card .save-contact {
+  gap: 8px;
+  background-color: var(--stationery-top);
+}
+
+#design:target ~ .card .contact-list {
+  margin-top: 14px;
+  border: 1px solid var(--rule);
+}
+
+#design:target ~ .card .contact-list li:nth-child(-n + 2) { border-top: 0; }
+
+#design:target ~ .card .contact-list a {
+  flex-direction: column;
+  gap: 5px;
+  min-height: 62px;
+}
+
+@media (hover: hover) {
+  #design:target ~ .card .save-contact:hover {
+    background-color: var(--stationery-bottom);
+  }
+}
+
+#design:target ~ .card .save-contact:active { background-color: var(--stationery-bottom); }
