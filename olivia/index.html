@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7F6F0">
+  <meta name="description" content="Tarjeta de contacto de Olivia Belzunce Cajigas. Estudiante de Matemáticas y Filosofía, University of St Andrews, Segundo curso.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Olivia">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Olivia Belzunce Cajigas · TapMola</title>
+  <link rel="canonical" href="https://tapmola.github.io/Cajigas/olivia/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=254cb5">
+  <link rel="icon" href="icon-192.png?v=254cb5" type="image/png" sizes="192x192">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../card-tools.js" type="module"></script>
+</head>
+<body>
+  <div class="card-layout">
+    <main class="card" aria-labelledby="name" style="--panel-bg: #254CB5; --panel-ink: #fdfbf5">
+      <header class="profile">
+        <h1 id="name">Olivia Belzunce Cajigas</h1>
+        <p class="occupation" lang="es">Estudiante de Matemáticas y Filosofía</p>
+        <p class="affiliation"><span>University of St Andrews</span> <span aria-hidden="true">·</span> <span>Segundo curso</span></p>
+      </header>
+
+      <nav class="actions" aria-label="Opciones de contacto">
+        <a class="save-contact" href="olivia.vcf" download>Guardar contacto</a>
+        <ul class="contact-list">
+          <li><a href="https://www.linkedin.com/in/olivia-belzunce-cajigas-7a24083b1" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://wa.me/34696716281" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          <li><a href="tel:+34696716281">Llamar</a></li>
+          <li><a href="mailto:belzunceolivia@gmail.com">Correo</a></li>
+        </ul>
+      </nav>
+
+      <footer class="signature">
+        <a href="https://tapmola.github.io/TapMola/" target="_blank" rel="noopener noreferrer">Designed by <strong>TapMola</strong> ↗</a>
+      </footer>
+    </main>
+    <nav class="card-tools" aria-label="Opciones de la tarjeta" hidden>
+      <button type="button" aria-controls="share-dialog" aria-haspopup="dialog" aria-label="Compartir tarjeta" title="Compartir tarjeta">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg>
+      </button>
+      <button type="button" aria-controls="qr-dialog" aria-haspopup="dialog" aria-label="Mostrar código QR" title="Mostrar código QR">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0v3h3v4m4-7v3m-7 4h.01m7 0h.01"/></svg>
+      </button>
+    </nav>
+  </div>
+
+  <dialog id="share-dialog" class="card-dialog" aria-labelledby="share-title">
+    <h2 id="share-title">Compartir tarjeta</h2>
+    <label for="share-link">Enlace de la tarjeta</label>
+    <input id="share-link" type="url" readonly value="https://tapmola.github.io/Cajigas/olivia/">
+    <div class="dialog-actions">
+      <button type="button" id="share-native" hidden>Compartir…</button>
+      <button type="button" id="copy-link">Copiar enlace</button>
+    </div>
+    <p id="share-status" role="status"></p>
+    <form method="dialog"><button class="dialog-close">Cerrar</button></form>
+  </dialog>
+
+  <dialog id="qr-dialog" class="card-dialog" aria-labelledby="qr-title">
+    <h2 id="qr-title">Código QR</h2>
+    <img class="card-qr" width="240" height="240" data-src="qr.png" alt="Código QR de la tarjeta de Olivia Belzunce Cajigas">
+    <a class="qr-destination" href="https://tapmola.github.io/Cajigas/olivia/">https://tapmola.github.io/Cajigas/olivia/</a>
+    <form method="dialog"><button class="dialog-close">Cerrar</button></form>
+  </dialog>
+</body>
+</html>

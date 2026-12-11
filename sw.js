@@ -1,7 +1,7 @@
 const scope = new URL(self.registration.scope);
 const owner = scope.pathname.split("/").at(-2);
 const cachePrefix = `tapmola-card:${scope.pathname}:`;
-const cacheName = `${cachePrefix}v1`;
+const cacheName = `${cachePrefix}v2`;
 const address = (path) => new URL(path, scope).href;
 const assets = new Set([
   "./", `${owner}.vcf`, "manifest.webmanifest", "icon-180.png", "icon-192.png",

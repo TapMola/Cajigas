@@ -6,9 +6,7 @@ const nativeShare = document.querySelector("#share-native");
 const qrImage = document.querySelector(".card-qr");
 const shareData = { title: document.querySelector("#name").textContent, url: canonical };
 
-if (typeof document.querySelector("#install-dialog").showModal === "function") {
-  const standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
-  document.querySelector(".install-help").hidden = standalone;
+if (typeof document.querySelector("#share-dialog").showModal === "function") {
   nativeShare.hidden = typeof navigator.share !== "function"
     || (typeof navigator.canShare === "function" && !navigator.canShare(shareData));
 

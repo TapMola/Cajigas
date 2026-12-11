@@ -59,6 +59,8 @@ body {
   --signature-opacity: 1;
 }
 
+.strong-dividers { --panel-rule: #120a08b3; }
+
 .profile {
   position: relative;
   padding: clamp(31px, 7vw, 49px) var(--card-gutter) 19px;
@@ -156,6 +158,8 @@ a:focus-visible {
 
 .contact-list li { border-bottom: 1px solid var(--panel-rule); }
 
+.contact-list li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+
 .contact-list a {
   flex-direction: column;
   min-height: 45px;
@@ -227,8 +231,7 @@ a:focus-visible {
   font-weight: 650;
 }
 
-.card-tools[hidden],
-.card-tools button[hidden] { display: none; }
+.card-tools[hidden] { display: none; }
 
 .card-tools svg {
   fill: none;
@@ -251,8 +254,6 @@ a:focus-visible {
 
 .card-dialog::backdrop { background: #192b4066; }
 .card-dialog h2 { margin: 0 0 12px; font-size: 1.15rem; }
-.card-dialog ol { margin: 0 0 12px; padding-left: 1.25em; }
-.card-dialog li + li { margin-top: 7px; }
 .card-dialog label { display: block; font-size: .8125rem; }
 
 .card-dialog input {

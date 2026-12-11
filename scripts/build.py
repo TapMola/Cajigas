@@ -43,7 +43,8 @@ def load_family():
             raise ValueError(f"Ruta de tarjeta no válida: {slug}")
         if not re.fullmatch(r"#[a-fA-F0-9]{6}", person["color"]):
             raise ValueError(f"Color no válido en {slug}")
-        linkedin_url(person["linkedin"])
+        if person.get("linkedin"):
+            linkedin_url(person["linkedin"])
         for contact in (person, person.get("work", {})):
             if contact:
                 normalized_phone(contact["phone"])
@@ -92,6 +93,10 @@ def affiliation(person):
     organization = escape(person.get("organization", ""))
     city = person.get("city")
     items = [f"<span>{organization}</span>"] if organization else []
+    if person.get("course"):
+        if items:
+            items.append('<span aria-hidden="true">·</span>')
+        items.append(f'<span>{escape(person["course"])}</span>')
     if city:
         if items:
             items.append('<span aria-hidden="true">·</span>')
@@ -108,6 +113,10 @@ def public_url(family, slug):
     return urljoin(family["public_base"], f"{slug}/")
 
 
+def icon_version(person):
+    return person["color"][1:].lower()
+
+
 def render_manifest(person, canonical):
     manifest = {
         "id": urlsplit(canonical).path,
@@ -120,7 +129,12 @@ def render_manifest(person, canonical):
         "background_color": "#f7f6f0",
         "theme_color": "#f7f6f0",
         "icons": [
-            {"src": f"icon-{size}.png", "sizes": f"{size}x{size}", "type": "image/png", "purpose": "any"}
+            {
+                "src": f"icon-{size}.png?v={icon_version(person)}",
+                "sizes": f"{size}x{size}",
+                "type": "image/png",
+                "purpose": "any",
+            }
             for size in ICON_SIZES
         ],
     }
@@ -131,8 +145,10 @@ def render_card(person, template, canonical, vcard):
     name = full_name(person)
     phone = normalized_phone(person["phone"])
     work = person.get("work")
-    actions = [
-        link("LinkedIn", linkedin_url(person["linkedin"]), external=True),
+    actions = []
+    if person.get("linkedin"):
+        actions.append(link("LinkedIn", linkedin_url(person["linkedin"]), external=True))
+    actions += [
         link("WhatsApp", f"https://wa.me/{phone[1:]}", external=True),
         link("Llamar", f"tel:{phone}", context="Personal" if work else ""),
         link("Correo", f'mailto:{person["email"]}', context="Personal" if work else ""),
@@ -143,14 +159,17 @@ def render_card(person, template, canonical, vcard):
             link("Correo", f'mailto:{work["email"]}', context="Profesional"),
         ]
     details = ", ".join(
-        person[key] for key in ("title", "organization", "city") if person.get(key)
+        person[key] for key in ("title", "organization", "course", "city") if person.get(key)
     )
     palette, theme = card_palette(person["color"])
+    if person.get("strong_dividers"):
+        palette += " strong-dividers"
     return template.substitute(
         name=escape(name), description=escape(f"Tarjeta de contacto de {name}. {details}."),
         title=escape(person["title"]), title_language=escape(person.get("title_language", "es")),
         affiliation=affiliation(person), palette=palette, theme=theme, vcard=vcard,
         canonical=escape(canonical), app_name=escape(person["given_name"]),
+        icon_version=icon_version(person),
         actions="\n".join(f"          <li>{action}</li>" for action in actions),
     )
 
@@ -197,7 +216,11 @@ def render_vcard(person):
             f'TEL;TYPE=WORK,CELL,VOICE:{normalized_phone(work["phone"])}',
             f'EMAIL;TYPE=WORK,INTERNET:{work["email"]}',
         ]
-    lines += [f'URL:{linkedin_url(person["linkedin"])}', "END:VCARD"]
+    if person.get("course"):
+        lines.append(f'NOTE:{vcard_text(person["course"])}')
+    if person.get("linkedin"):
+        lines.append(f'URL:{linkedin_url(person["linkedin"])}')
+    lines.append("END:VCARD")
     return ("\r\n".join(map(fold_vcard_line, lines)) + "\r\n").encode("utf-8")
 
 

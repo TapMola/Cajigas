@@ -1,11 +1,6 @@
 {
   "primary": "maria",
   "public_base": "https://tapmola.github.io/Cajigas/",
-  "reserved_colors": {
-    "azul intenso": "#2457C5",
-    "verde oliva": "#556B2F",
-    "amarillo mostaza": "#D4A428"
-  },
   "people": {
     "maria": {
       "given_name": "María",
@@ -60,10 +55,42 @@
       "family_name": "Albiñana Cajigas",
       "title": "Asociada en el equipo de M&A Fiscal",
       "organization": "PwC",
-      "color": "#C52D78",
+      "color": "#174D38",
       "phone": "+34 620454737",
       "email": "p.albinana01@gmail.com",
       "linkedin": "https://www.linkedin.com/in/paula-albiñana"
+    },
+    "lucia": {
+      "given_name": "Lucía",
+      "family_name": "Carbó Cajigas",
+      "title": "Departamento de Operaciones",
+      "organization": "Relais & Châteaux · Hotel Heritage",
+      "color": "#C52D78",
+      "phone": "+34 630170641",
+      "email": "luciacarbo2001@gmail.com"
+    },
+    "olivia": {
+      "given_name": "Olivia",
+      "family_name": "Belzunce Cajigas",
+      "title": "Estudiante de Matemáticas y Filosofía",
+      "organization": "University of St Andrews",
+      "course": "Segundo curso",
+      "color": "#254CB5",
+      "phone": "+34 696716281",
+      "email": "belzunceolivia@gmail.com",
+      "linkedin": "https://www.linkedin.com/in/olivia-belzunce-cajigas-7a24083b1"
+    },
+    "arantza": {
+      "given_name": "Arantza",
+      "family_name": "Albiñana Cajigas",
+      "title": "Quality Assurance Associate",
+      "title_language": "en",
+      "organization": "Lilly",
+      "color": "#C49A24",
+      "strong_dividers": true,
+      "phone": "+34 664859140",
+      "email": "arantzaalbinana@hotmail.com",
+      "linkedin": "https://www.linkedin.com/in/arantza-albi%C3%B1ana"
     }
   }
 }
